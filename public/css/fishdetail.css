@@ -1,292 +1,107 @@
-:root {
-    --primary-color: #007bff;
-    --secondary-color: #6c757d;
-    --success-color: #198754;
-    --light-bg: #f8f9fa;
-    --card-bg: #ffffff;
-    --shadow-light: rgba(0, 0, 0, 0.1);
-    --shadow-medium: rgba(0, 0, 0, 0.15);
-    --border-color: #e9ecef;
+/* ===========================
+   CSS BARU: Detail Produk Kompak & Elegan
+   =========================== */
+
+/* CONTAINER UTAMA */
+.card {
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05); /* Shadow halus */
+    border: none !important;
 }
 
-body {
-    background-color: var(--light-bg);
-    font-family: 'Inter', sans-serif;
-    color: #343a40;
-}
-
-.container.my-5 {
-    max-width: 1200px;
-}
-
-.card.shadow-lg {
-    box-shadow: 0 1rem 3rem var(--shadow-medium) !important;
-    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
-    background-color: var(--card-bg);
-}
-
-.card.shadow-lg:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 1.5rem 4rem var(--shadow-medium) !important;
-}
-
-.image-container {
-    position: relative;
-    padding: 15px;
-    background-color: #f8f9fa;
-    border-radius: 0.75rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    min-height: 400px;
-    overflow: hidden;
-}
-
+/* GAMBAR UTAMA - Carousel Gambar Utama */
 .product-image-main {
-    max-height: 500px;
     width: 100%;
-    object-fit: contain;
-    border-radius: 0.5rem;
+    height: 380px; /* Tinggi optimal untuk desktop/laptop */
+    object-fit: cover;
+    border-radius: 0.6rem;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
     transition: transform 0.3s ease;
 }
 
-.carousel-item {
-    display: block;
+/* Efek zoom ringan */
+.product-image-main:hover {
+    transform: scale(1.01);
 }
 
-.carousel-item:not(.active) {
-    display: none;
-}
-
-.carousel-control-prev, .carousel-control-next {
-    width: 50px;
-    height: 50px;
-    background-color: rgba(0, 0, 0, 0.1);
+/* Kontrol Carousel */
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    background-color: rgba(0, 0, 0, 0.5);
     border-radius: 50%;
-    top: 50%;
-    transform: translateY(-50%);
-    opacity: 0.8;
-    transition: all 0.3s ease;
+    padding: 12px;
 }
 
-.carousel-control-prev {
-    left: 20px;
-}
-
-.carousel-control-next {
-    right: 20px;
-}
-
-.carousel-control-prev:hover, .carousel-control-next:hover {
-    background-color: rgba(0, 0, 0, 0.2);
-    opacity: 1;
-}
-
-.carousel-control-prev-icon, .carousel-control-next-icon {
-    filter: invert(1);
-    width: 25px;
-    height: 25px;
-}
-
+/* THUMBNAIL CONTAINER */
 .thumbnail-container {
     display: flex;
-    gap: 12px;
+    gap: 0.5rem; 
     justify-content: center;
     flex-wrap: wrap;
-    margin-top: 20px;
+    margin-top: 1rem;
 }
 
+/* THUMBNAIL GAMBAR */
 .thumbnail {
-    width: 70px;
+    width: 70px; /* Ukuran kompak */
     height: 70px;
     object-fit: cover;
-    border-radius: 8px;
     cursor: pointer;
-    opacity: 0.7;
-    transition: all 0.3s;
-    border: 2px solid transparent;
+    border: 3px solid transparent;
+    border-radius: 0.4rem;
+    transition: border-color 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
+    opacity: 0.8; /* Sedikit redup saat tidak aktif */
 }
 
-.thumbnail:hover, .thumbnail.active {
-    opacity: 1;
-    border-color: var(--primary-color);
+/* Thumbnail aktif */
+.thumbnail.active {
+    border-color: #0d6efd; /* Highlight warna Primary Bootstrap (Biru) */
+    opacity: 1; /* Penuh kecerahan */
     transform: scale(1.05);
+    box-shadow: 0 0 8px rgba(13, 110, 253, 0.5); 
 }
 
-h1.display-5 {
-    color: var(--primary-color);
-    font-size: 2.8rem;
-    line-height: 1.2;
+/* Thumbnail hover efek */
+.thumbnail:hover:not(.active) {
+    transform: scale(1.05);
+    opacity: 0.95;
 }
 
-.lead.text-secondary {
-    font-size: 1.15rem;
-    color: #555;
-}
-
-h3.fw-bold.text-success {
-    font-size: 2.2rem;
-}
-
-.badge.bg-success-subtle,
-.badge.bg-danger-subtle {
-    font-weight: 600;
-    padding: 0.6em 1em;
-    border-radius: 50px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-}
-
-.badge.bg-success-subtle {
-    background-color: rgba(25, 135, 84, 0.15) !important;
-    color: var(--success-color) !important;
-}
-
-.badge.bg-danger-subtle {
-    background-color: rgba(220, 53, 69, 0.15) !important;
-    color: #dc3545 !important;
-}
-
+/* DETAIL PRODUK */
 .product-info-list .list-group-item {
-    border-color: var(--border-color);
-    background-color: transparent;
-    padding-left: 0;
-    padding-right: 0;
+    border: none;
+    padding: 0.6rem 1rem; /* Padding dikurangi */
+    background-color: #f8f9fa; 
 }
 
-.product-info-list strong {
-    color: #343a40;
+.product-info-list .list-group-item:nth-child(even) {
+    background-color: #ffffff; /* Striping */
 }
 
-.form-control-lg {
-    border-radius: 0.5rem;
-    height: calc(2.8rem + 2px);
+/* HEADLINE HARGA & STOK */
+.display-5 {
+    color: #343a40 !important; 
+    border-bottom: 2px solid #0d6efd; /* Garis bawah biru */
+    padding-bottom: 0.5rem;
 }
 
-.btn-lg {
-    padding: 0.75rem 1.5rem;
-    font-size: 1.1rem;
-    border-radius: 0.5rem;
-    font-weight: 600;
-    transition: all 0.3s ease;
-}
-
-.btn-primary {
-    background-color: var(--primary-color);
-    border-color: var(--primary-color);
-    box-shadow: 0 0.2rem 0.5rem rgba(0, 123, 255, 0.2);
-}
-
-.btn-primary:hover {
-    background-color: #0056b3;
-    border-color: #0056b3;
-    box-shadow: 0 0.3rem 0.7rem rgba(0, 123, 255, 0.3);
-}
-
-.btn-outline-secondary {
-    border-color: var(--secondary-color);
-    color: var(--secondary-color);
-}
-
-.btn-outline-secondary:hover {
-    background-color: var(--secondary-color);
-    color: #fff;
-}
-
-.input-group .btn {
-    border-top-left-radius: 0;
-    border-bottom-left-radius: 0;
-}
-
-.input-group .form-control {
-    border-top-right-radius: 0;
-    border-bottom-right-radius: 0;
-}
-
-@media (max-width: 991.98px) {
-    .image-container {
-        min-height: 350px;
-    }
-    
+/* RESPONSIF */
+@media (max-width: 992px) { /* Layar tablet/laptop kecil */
     .product-image-main {
-        max-height: 400px;
+        height: 320px; 
     }
 }
 
-@media (max-width: 767.98px) {
+@media (max-width: 768px) { /* Layar mobile */
     .product-image-main {
-        max-height: 350px;
+        height: 280px; 
+        border-radius: 0.4rem;
     }
-    
-    .image-container {
-        min-height: 300px;
-    }
-    
-    h1.display-5 {
-        font-size: 2.2rem;
-    }
-    
-    h3.fw-bold.text-success {
-        font-size: 1.8rem;
-    }
-    
-    .form-control-lg, .btn-lg {
-        font-size: 1rem;
-        padding: 0.6rem 1.2rem;
-    }
-    
-    .d-flex.flex-column.flex-sm-row {
-        flex-direction: column !important;
-    }
-    
-    .input-group {
-        width: 100%;
-    }
-    
-    .input-group .form-control, .input-group .btn {
-        border-radius: 0.5rem !important;
-    }
-    
-    .input-group .form-control {
-        margin-bottom: 10px;
-    }
-    
     .thumbnail {
-        width: 60px;
-        height: 60px;
+        width: 55px; 
+        height: 55px;
     }
-    
-    .carousel-control-prev, .carousel-control-next {
-        width: 40px;
-        height: 40px;
-    }
-}
-
-@media (max-width: 575.98px) {
-    .card-body {
-        padding: 1.5rem !important;
-    }
-    
-    .thumbnail {
-        width: 50px;
-        height: 50px;
-    }
-    
-    .product-image-main {
-        max-height: 300px;
-    }
-    
-    .image-container {
-        min-height: 250px;
-        padding: 10px;
-    }
-    
-    .carousel-control-prev {
-        left: 10px;
-    }
-    
-    .carousel-control-next {
-        right: 10px;
+    .display-5 {
+        font-size: 2rem; 
     }
 }
