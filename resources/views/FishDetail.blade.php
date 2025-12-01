@@ -57,7 +57,7 @@
                             </div>
                             @endif
                         @else
-                            {{-- Placeholder jika tidak ada gambar --}}
+                            {{-- Placeholder jika tidak ada gambarr --}}
                             <div class="product-image-main d-flex align-items-center justify-content-center bg-white text-secondary">
                                 <p class="text-center m-0"><i class="bi bi-image" style="font-size: 2rem;"></i><br>Tidak ada gambar</p>
                             </div>
